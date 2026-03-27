@@ -1,0 +1,1161 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Poly-Phase Blender — UI Prototype</title>
+    <style>
+      :root {
+        --bg: #0f1012;
+        --panel: #17181c;
+        --panel-2: #1f2026;
+        --stroke: #2d2f36;
+        --text: #e6e6e6;
+        --muted: #9aa0a6;
+        --accent: #62d2a2;
+        --accent-2: #ff6b6b;
+        --warn: #f6c453;
+        --shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+        --radius: 14px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: radial-gradient(1200px 800px at 30% 10%, #151726 0%, var(--bg) 55%);
+        color: var(--text);
+        font-family:
+          ui-sans-serif,
+          system-ui,
+          -apple-system,
+          Segoe UI,
+          Roboto,
+          Helvetica,
+          Arial,
+          "Apple Color Emoji",
+          "Segoe UI Emoji";
+      }
+
+      .wrap {
+        max-width: 1120px;
+        margin: 32px auto;
+        padding: 0 16px 48px;
+      }
+
+      header {
+        display: flex;
+        align-items: baseline;
+        gap: 12px;
+        margin-bottom: 16px;
+      }
+
+      header h1 {
+        font-size: 20px;
+        margin: 0;
+        letter-spacing: 0.2px;
+      }
+
+      header .sub {
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .window {
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0)) , var(--panel);
+        border: 1px solid var(--stroke);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        overflow: hidden;
+      }
+
+      .tabs {
+        display: flex;
+        gap: 8px;
+        padding: 12px;
+        background: rgba(255, 255, 255, 0.02);
+        border-bottom: 1px solid var(--stroke);
+      }
+
+      .tab-btn {
+        appearance: none;
+        border: 1px solid var(--stroke);
+        background: var(--panel-2);
+        color: var(--text);
+        padding: 10px 12px;
+        border-radius: 10px;
+        font-weight: 600;
+        font-size: 13px;
+        cursor: pointer;
+      }
+
+      .tab-btn[aria-selected="true"] {
+        border-color: rgba(98, 210, 162, 0.55);
+        background: rgba(98, 210, 162, 0.12);
+      }
+
+      .tab-panel {
+        padding: 16px;
+      }
+
+      .grid {
+        display: grid;
+        gap: 12px;
+      }
+
+      .grid.performance {
+        grid-template-columns: 1.2fr 0.9fr;
+      }
+
+      .grid.edit {
+        grid-template-columns: 1fr;
+      }
+
+      @media (max-width: 980px) {
+        .grid.performance {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .panel {
+        background: var(--panel-2);
+        border: 1px solid var(--stroke);
+        border-radius: 14px;
+        padding: 14px;
+      }
+
+      .panel h2 {
+        font-size: 13px;
+        margin: 0;
+        color: var(--text);
+      }
+
+      .panel .meta {
+        margin-top: 6px;
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.4;
+      }
+
+      .row {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+
+      .row.space {
+        justify-content: space-between;
+      }
+
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 10px;
+        border: 1px solid var(--stroke);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.02);
+      }
+
+      label {
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      select,
+      input[type="number"],
+      input[type="text"] {
+        background: #101116;
+        color: var(--text);
+        border: 1px solid var(--stroke);
+        border-radius: 10px;
+        padding: 8px 10px;
+        font-size: 13px;
+        outline: none;
+      }
+
+      input[type="range"] {
+        width: 100%;
+      }
+
+      .btn {
+        appearance: none;
+        border: 1px solid var(--stroke);
+        background: rgba(255, 255, 255, 0.02);
+        color: var(--text);
+        padding: 8px 10px;
+        border-radius: 10px;
+        font-size: 13px;
+        cursor: pointer;
+      }
+
+      .btn:hover {
+        border-color: rgba(255, 255, 255, 0.18);
+      }
+
+      .btn.primary {
+        border-color: rgba(98, 210, 162, 0.55);
+        background: rgba(98, 210, 162, 0.12);
+      }
+
+      .btn.danger {
+        border-color: rgba(255, 107, 107, 0.6);
+        background: rgba(255, 107, 107, 0.12);
+      }
+
+      .btn.warn {
+        border-color: rgba(246, 196, 83, 0.6);
+        background: rgba(246, 196, 83, 0.12);
+      }
+
+      .toggle {
+        display: inline-flex;
+        border: 1px solid var(--stroke);
+        border-radius: 12px;
+        overflow: hidden;
+      }
+
+      .toggle button {
+        border: 0;
+        background: transparent;
+        color: var(--muted);
+        padding: 8px 12px;
+        cursor: pointer;
+        font-weight: 700;
+        font-size: 12px;
+      }
+
+      .toggle button.active {
+        color: var(--text);
+        background: rgba(246, 196, 83, 0.14);
+      }
+
+      .viz {
+        display: grid;
+        place-items: center;
+        min-height: 320px;
+      }
+
+      .viz svg {
+        width: min(420px, 100%);
+        height: auto;
+        display: block;
+      }
+
+      .xfade {
+        margin-top: 10px;
+      }
+
+      .xfade .labels {
+        display: flex;
+        justify-content: space-between;
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .big {
+        font-weight: 800;
+        letter-spacing: 0.2px;
+      }
+
+      .density-wrap {
+        display: grid;
+        grid-template-columns: 1fr 90px;
+        gap: 12px;
+        align-items: center;
+      }
+
+      .vertical {
+        appearance: none;
+        width: 220px;
+        height: 34px;
+        transform: rotate(-90deg);
+      }
+
+      /* Step sequencer (808-style, 8 lanes) */
+      .seq {
+        margin-top: 10px;
+        user-select: none;
+        overflow-x: auto;
+        padding-bottom: 6px;
+      }
+
+      .drum-grid {
+        display: grid;
+        gap: 4px;
+        align-items: stretch;
+        min-width: 720px;
+      }
+
+      .hcell {
+        height: 18px;
+        display: grid;
+        place-items: center;
+        font-size: 11px;
+        color: #60656d;
+        font-weight: 800;
+      }
+
+      .hcell.major {
+        color: var(--text);
+      }
+
+      .hcell.blank {
+        opacity: 0;
+      }
+
+      .lane-label {
+        height: 30px;
+        display: flex;
+        align-items: center;
+        padding: 0 10px;
+        border-radius: 10px;
+        background: rgba(var(--lane), 0.14);
+        border: 1px solid rgba(var(--lane), 0.22);
+        font-weight: 900;
+        letter-spacing: 0.2px;
+        font-size: 12px;
+        color: var(--text);
+      }
+
+      .dstep {
+        height: 30px;
+        border-radius: 10px;
+        border: 1px solid #3a3a44;
+        background: #141418;
+        cursor: pointer;
+        position: relative;
+      }
+
+      .dstep::after {
+        content: "";
+        position: absolute;
+        right: 9px;
+        top: 10px;
+        width: 8px;
+        height: 8px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.12);
+      }
+
+      .dstep[data-on="true"] {
+        background: rgba(var(--lane), 0.22);
+        border-color: rgba(var(--lane), 0.75);
+      }
+
+      .dstep[data-on="true"]::after {
+        background: rgba(var(--lane), 1);
+        box-shadow: 0 0 0 4px rgba(var(--lane), 0.12);
+      }
+
+      .dstep:focus-visible {
+        outline: 3px solid rgba(98, 210, 162, 0.35);
+        outline-offset: 2px;
+      }
+
+      .help {
+        margin-top: 10px;
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.4;
+      }
+
+      .small {
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      .mono {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="wrap">
+      <header>
+        <h1>Poly-Phase Blender — UI Prototype</h1>
+        <div class="sub">808-style 8-lane step sequencers (Base / Compound) + Performance/Edit tabs</div>
+      </header>
+
+      <div class="window">
+        <div class="tabs" role="tablist" aria-label="Tabs">
+          <button class="tab-btn" id="tab-btn-performance" role="tab" aria-selected="true" aria-controls="tab-performance">
+            Performance
+          </button>
+          <button class="tab-btn" id="tab-btn-edit" role="tab" aria-selected="false" aria-controls="tab-edit">Edit</button>
+        </div>
+
+        <div class="tab-panel" id="tab-performance" role="tabpanel" aria-labelledby="tab-btn-performance">
+          <div class="grid performance">
+            <div class="panel">
+              <div class="row space">
+                <div>
+                  <h2>Host (mock)</h2>
+                  <div class="meta">
+                    Tempo: <span class="big" id="host-tempo">120</span> BPM · Transport: <span class="big" id="host-transport">Stopped</span>
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="pill">
+                    <label for="ratio">Ratio</label>
+                    <select id="ratio">
+                      <option value="1:1">1:1</option>
+                      <option value="3:2">3:2</option>
+                      <option value="4:3" selected>4:3</option>
+                      <option value="5:4">5:4</option>
+                      <option value="2:1">2:1</option>
+                      <option value="3:1">3:1</option>
+                      <option value="5:3">5:3</option>
+                      <option value="custom">Custom…</option>
+                    </select>
+                  </div>
+
+                  <div class="pill">
+                    <label for="loop">Loop</label>
+                    <select id="loop">
+                      <option value="independent" selected>Independent</option>
+                      <option value="mutual">Mutual Reset</option>
+                    </select>
+                  </div>
+
+                  <div class="pill">
+                    <label>Mode</label>
+                    <div class="toggle" role="group" aria-label="Mode">
+                      <button type="button" id="mode-sync">Sync</button>
+                      <button type="button" id="mode-phase" class="active">Phase</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="viz" aria-label="Concentric rings visualization">
+                <svg viewBox="0 0 420 420" role="img" aria-label="Concentric rings (Base outer, Compound inner)">
+                  <defs>
+                    <linearGradient id="gBase" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#6c8ebf" stop-opacity="0.95" />
+                      <stop offset="100%" stop-color="#6c8ebf" stop-opacity="0.55" />
+                    </linearGradient>
+                    <linearGradient id="gComp" x1="1" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#ff6b6b" stop-opacity="0.95" />
+                      <stop offset="100%" stop-color="#ff6b6b" stop-opacity="0.55" />
+                    </linearGradient>
+                  </defs>
+                  <circle id="ring-base" cx="210" cy="210" r="165" fill="none" stroke="url(#gBase)" stroke-width="10" />
+                  <circle
+                    id="ring-compound"
+                    cx="210"
+                    cy="210"
+                    r="110"
+                    fill="none"
+                    stroke="url(#gComp)"
+                    stroke-width="10"
+                  />
+                  <circle cx="210" cy="45" r="7" fill="#6c8ebf" />
+                  <circle cx="210" cy="100" r="7" fill="#ff6b6b" />
+                  <text x="210" y="210" text-anchor="middle" fill="#9aa0a6" font-size="12" font-weight="700">
+                    Read-only visual (v0.1)
+                  </text>
+                </svg>
+              </div>
+
+              <div class="panel" style="margin-top: 12px">
+                <div class="row space">
+                  <div>
+                    <h2>Crossfader X</h2>
+                    <div class="meta">Step-level blending (Base ↔ Compound)</div>
+                  </div>
+                  <div class="pill">
+                    <span class="small">X =</span>
+                    <span class="big mono" id="xfade-value">0.00</span>
+                  </div>
+                </div>
+                <div class="xfade">
+                  <div class="labels">
+                    <span>Base</span>
+                    <span>Compound</span>
+                  </div>
+                  <input id="xfade" type="range" min="0" max="1" step="0.01" value="0" />
+                </div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="density-wrap">
+                <div>
+                  <h2>Density</h2>
+                  <div class="meta">Output thinning after blending</div>
+                  <div style="margin-top: 10px" class="pill">
+                    <span class="small">Density =</span>
+                    <span class="big mono" id="density-value">1.00</span>
+                  </div>
+                </div>
+                <div style="display: grid; place-items: center">
+                  <input id="density" class="vertical" type="range" min="0" max="1" step="0.01" value="1" aria-label="Density" />
+                </div>
+              </div>
+
+              <div class="panel" style="margin-top: 12px">
+                <h2>Output (8-lane drum map)</h2>
+                <div class="meta">Note / Velocity / Gate</div>
+
+                <div class="row" style="margin-top: 10px">
+                  <div class="pill">
+                    <label for="note">Kit Root</label>
+                    <input id="note" type="number" min="0" max="127" step="1" value="36" style="width: 86px" />
+                    <span class="small mono" id="note-name">C2</span>
+                  </div>
+                  <div class="pill" style="flex: 1">
+                    <label for="vel">Velocity</label>
+                    <input id="vel" type="range" min="1" max="127" step="1" value="100" />
+                    <span class="small mono" id="vel-value">100</span>
+                  </div>
+                </div>
+
+                <div class="row" style="margin-top: 10px">
+                  <div class="pill" style="flex: 1">
+                    <label for="gate">Gate</label>
+                    <input id="gate" type="range" min="0.05" max="1" step="0.01" value="0.5" />
+                    <span class="small mono" id="gate-value">50%</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="panel" style="margin-top: 12px">
+                <h2>Randomness</h2>
+                <div class="meta">Seed is used to make step-level decisions repeatable (policy TBD)</div>
+                <div class="row" style="margin-top: 10px">
+                  <div class="pill">
+                    <label for="seed">Seed</label>
+                    <input id="seed" type="number" min="0" step="1" value="0" style="width: 140px" />
+                  </div>
+                  <button class="btn warn" id="reseed" type="button">Reseed</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="tab-edit" role="tabpanel" aria-labelledby="tab-btn-edit" hidden>
+          <div class="grid edit">
+            <div class="panel">
+              <div class="row space">
+                <div>
+                  <h2>Cross-layer Ops</h2>
+                  <div class="meta">Copy patterns between Base and Compound</div>
+                </div>
+                <div class="row">
+                  <button class="btn primary" id="copy-base-to-compound" type="button">Copy Base → Compound</button>
+                  <button class="btn primary" id="copy-compound-to-base" type="button">Copy Compound → Base</button>
+                </div>
+              </div>
+              <div class="help">
+                Step editor interactions:
+                <div>• Left click: toggle / paint</div>
+                <div>• Drag: paint multiple steps</div>
+                <div>• Right click (or Ctrl+click): clear step</div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="row space">
+                <div>
+                  <h2>Base Pattern</h2>
+                  <div class="meta">8 lanes · ON/OFF</div>
+                </div>
+                <div class="row">
+                  <div class="pill">
+                    <label for="base-steps">Steps</label>
+                    <select id="base-steps">
+                      <option value="16" selected>16</option>
+                      <option value="24">24</option>
+                    </select>
+                  </div>
+                  <button class="btn danger" id="base-clear" type="button">Clear</button>
+                  <button class="btn" id="base-shift-left" type="button">← Shift</button>
+                  <button class="btn" id="base-shift-right" type="button">Shift →</button>
+                </div>
+              </div>
+              <div class="seq" id="base-seq" aria-label="Base step sequencer"></div>
+            </div>
+
+            <div class="panel">
+              <div class="row space">
+                <div>
+                  <h2>Compound Pattern</h2>
+                  <div class="meta">8 lanes · ON/OFF</div>
+                </div>
+                <div class="row">
+                  <div class="pill">
+                    <label for="compound-steps">Steps</label>
+                    <select id="compound-steps">
+                      <option value="16">16</option>
+                      <option value="24" selected>24</option>
+                    </select>
+                  </div>
+                  <button class="btn danger" id="compound-clear" type="button">Clear</button>
+                  <button class="btn" id="compound-shift-left" type="button">← Shift</button>
+                  <button class="btn" id="compound-shift-right" type="button">Shift →</button>
+                </div>
+              </div>
+              <div class="seq" id="compound-seq" aria-label="Compound step sequencer"></div>
+            </div>
+
+            <div class="panel">
+              <div class="row space">
+                <div>
+                  <h2>State</h2>
+                  <div class="meta">Lane masks (bit 0 = step 1). Prototype-only: stored in LocalStorage.</div>
+                </div>
+              </div>
+              <pre class="mono small" id="state-json" style="margin-top: 10px; white-space: pre-wrap"></pre>
+              <div class="row" style="margin-top: 10px">
+                <button class="btn" id="save-local" type="button">Save to LocalStorage</button>
+                <button class="btn" id="load-local" type="button">Load from LocalStorage</button>
+                <button class="btn" id="reset" type="button">Reset</button>
+              </div>
+              <div class="help">
+                This is a UI prototype only (no audio/MIDI). The real plugin will store patterns in plugin state.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const LANE_LABELS = ["BD", "SD", "CH", "OH", "LT", "MT", "CP", "RS"];
+      const LANE_RGB = [
+        "98,210,162", // BD
+        "255,107,107", // SD
+        "108,142,191", // CH
+        "246,196,83", // OH
+        "179,139,255", // LT
+        "77,214,255", // MT
+        "245,156,255", // CP
+        "176,190,197", // RS
+      ];
+
+      const state = {
+        tab: "performance",
+        mode: "Phase",
+        ratio: "4:3",
+        loopControl: "independent",
+        crossfaderX: 0.0,
+        density: 1.0,
+        outputNote: 36,
+        outputVelocity: 100,
+        gate: 0.5,
+        seed: 0,
+        baseSteps: 16,
+        compoundSteps: 24,
+        baseLanes: [0x1111, 0x1010, 0x5555, 0x1000, 0, 0, 0, 0],
+        compoundLanes: [0x0101, 0x0808, 0x5555, 0x0010, 0, 0, 0, 0],
+      };
+
+      function clampInt(value, min, max) {
+        const n = Number.isFinite(value) ? value : min;
+        return Math.max(min, Math.min(max, Math.trunc(n)));
+      }
+
+      function clampFloat(value, min, max) {
+        const n = Number.isFinite(value) ? value : min;
+        return Math.max(min, Math.min(max, n));
+      }
+
+      function normalizeSteps(value, fallback) {
+        const n = typeof value === "number" ? value : parseInt(String(value), 10);
+        if (n === 16 || n === 24) return n;
+        return fallback;
+      }
+
+      function maskForSteps(steps) {
+        const s = steps === 24 ? 24 : 16;
+        return (1 << s) - 1;
+      }
+
+      function toHexMask(mask, steps) {
+        const s = steps === 24 ? 24 : 16;
+        const digits = s === 24 ? 6 : 4;
+        return "0x" + ((mask | 0) & maskForSteps(s)).toString(16).padStart(digits, "0").toUpperCase();
+      }
+
+      function rotateLeft(mask, steps) {
+        const s = steps === 24 ? 24 : 16;
+        const active = maskForSteps(s);
+        const m = (mask | 0) & active;
+        const msb = (m >>> (s - 1)) & 0x1;
+        return ((m << 1) & active) | msb;
+      }
+
+      function rotateRight(mask, steps) {
+        const s = steps === 24 ? 24 : 16;
+        const active = maskForSteps(s);
+        const m = (mask | 0) & active;
+        const lsb = m & 0x1;
+        return (m >>> 1) | (lsb << (s - 1));
+      }
+
+      function noteNumberToName(noteNumber) {
+        const names = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
+        const n = clampInt(noteNumber, 0, 127);
+        const octave = Math.floor(n / 12) - 1;
+        return names[n % 12] + octave;
+      }
+
+      function ratioToNumber(ratioText) {
+        if (!ratioText || ratioText === "custom") return 1;
+        const parts = ratioText.split(":");
+        if (parts.length !== 2) return 1;
+        const num = parseFloat(parts[0]);
+        const den = parseFloat(parts[1]);
+        if (!Number.isFinite(num) || !Number.isFinite(den) || den === 0) return 1;
+        return num / den;
+      }
+
+      function setTab(nextTab) {
+        state.tab = nextTab;
+        const isPerf = nextTab === "performance";
+
+        document.getElementById("tab-btn-performance").setAttribute("aria-selected", String(isPerf));
+        document.getElementById("tab-btn-edit").setAttribute("aria-selected", String(!isPerf));
+
+        document.getElementById("tab-performance").hidden = !isPerf;
+        document.getElementById("tab-edit").hidden = isPerf;
+      }
+
+      class DrumStepSequencer {
+        constructor(root, { getStepCount, getLaneMask, setLaneMask }) {
+          this.root = root;
+          this.getStepCount = getStepCount;
+          this.getLaneMask = getLaneMask;
+          this.setLaneMask = setLaneMask;
+          this.pointerDown = false;
+          this.paintValue = false;
+          this.lastKey = "";
+          this.stepCount = 16;
+          this.buttons = [];
+
+          this.root.addEventListener("contextmenu", (e) => e.preventDefault());
+          window.addEventListener("pointerup", () => this.onPointerUp());
+          this.rebuild();
+        }
+
+        rebuild() {
+          this.stepCount = this.getStepCount();
+          this.buttons = [];
+          this.root.innerHTML = "";
+
+          const grid = document.createElement("div");
+          grid.className = "drum-grid";
+          grid.style.gridTemplateColumns = `56px repeat(${this.stepCount}, minmax(22px, 1fr))`;
+
+          const blank = document.createElement("div");
+          blank.className = "hcell blank";
+          grid.appendChild(blank);
+
+          for (let step = 0; step < this.stepCount; step++) {
+            const isMajor = this.stepCount === 16 ? step % 4 === 0 : step % 6 === 0;
+            const h = document.createElement("div");
+            h.className = "hcell" + (isMajor ? " major" : "");
+            h.textContent = String(step + 1);
+            grid.appendChild(h);
+          }
+
+          for (let lane = 0; lane < 8; lane++) {
+            const label = document.createElement("div");
+            label.className = "lane-label";
+            label.textContent = LANE_LABELS[lane];
+            label.style.setProperty("--lane", LANE_RGB[lane]);
+            grid.appendChild(label);
+
+            for (let step = 0; step < this.stepCount; step++) {
+              const btn = document.createElement("button");
+              btn.type = "button";
+              btn.className = "dstep";
+              btn.dataset.lane = String(lane);
+              btn.dataset.step = String(step);
+              btn.setAttribute("aria-pressed", "false");
+              btn.style.setProperty("--lane", LANE_RGB[lane]);
+              btn.addEventListener("pointerdown", (e) => this.onPointerDown(e));
+              btn.addEventListener("pointerenter", (e) => this.onPointerEnter(e));
+              btn.addEventListener("pointerup", () => this.onPointerUp());
+              btn.addEventListener("pointercancel", () => this.onPointerUp());
+              grid.appendChild(btn);
+              this.buttons.push(btn);
+            }
+          }
+
+          this.root.appendChild(grid);
+          this.render();
+        }
+
+        render() {
+          const steps = this.getStepCount();
+          if (steps !== this.stepCount) {
+            this.rebuild();
+            return;
+          }
+
+          const active = maskForSteps(steps);
+          for (let lane = 0; lane < 8; lane++) {
+            const mask = (this.getLaneMask(lane) | 0) & active;
+            for (let step = 0; step < steps; step++) {
+              const idx = lane * steps + step;
+              const on = (mask & (1 << step)) !== 0;
+              const btn = this.buttons[idx];
+              btn.dataset.on = String(on);
+              btn.setAttribute("aria-pressed", String(on));
+            }
+          }
+        }
+
+        setStep(lane, step, on) {
+          const steps = this.getStepCount();
+          if (lane < 0 || lane >= 8 || step < 0 || step >= steps) return;
+
+          const active = maskForSteps(steps);
+          const bit = 1 << step;
+          let mask = (this.getLaneMask(lane) | 0) & active;
+          mask = on ? mask | bit : mask & ~bit;
+
+          this.setLaneMask(lane, mask & active);
+          this.render();
+        }
+
+        isOn(lane, step) {
+          const steps = this.getStepCount();
+          if (lane < 0 || lane >= 8 || step < 0 || step >= steps) return false;
+          const bit = 1 << step;
+          return ((this.getLaneMask(lane) | 0) & bit) !== 0;
+        }
+
+        onPointerDown(event) {
+          const lane = parseInt(event.currentTarget.dataset.lane, 10);
+          const step = parseInt(event.currentTarget.dataset.step, 10);
+          const key = `${lane}:${step}`;
+          this.pointerDown = true;
+          this.lastKey = key;
+
+          const isRightClick = event.button === 2 || event.ctrlKey;
+          if (isRightClick) {
+            this.paintValue = false;
+            this.setStep(lane, step, false);
+            return;
+          }
+
+          const next = !this.isOn(lane, step);
+          this.paintValue = next;
+          this.setStep(lane, step, next);
+        }
+
+        onPointerEnter(event) {
+          if (!this.pointerDown) return;
+          const lane = parseInt(event.currentTarget.dataset.lane, 10);
+          const step = parseInt(event.currentTarget.dataset.step, 10);
+          const key = `${lane}:${step}`;
+          if (key === this.lastKey) return;
+          this.lastKey = key;
+          this.setStep(lane, step, this.paintValue);
+        }
+
+        onPointerUp() {
+          this.pointerDown = false;
+          this.lastKey = "";
+        }
+      }
+
+      function updateRingSizes() {
+        const ratio = ratioToNumber(state.ratio);
+        const outer = 165;
+        const deviation = Math.max(ratio, 1 / ratio);
+        const inner = Math.max(70, Math.min(150, outer / deviation));
+        const compoundRing = document.getElementById("ring-compound");
+        if (compoundRing) compoundRing.setAttribute("r", inner.toFixed(1));
+      }
+
+      function updateStateBadges() {
+        document.getElementById("xfade-value").textContent = state.crossfaderX.toFixed(2);
+        document.getElementById("density-value").textContent = state.density.toFixed(2);
+
+        document.getElementById("note-name").textContent = noteNumberToName(state.outputNote);
+        document.getElementById("vel-value").textContent = String(state.outputVelocity);
+        document.getElementById("gate-value").textContent = Math.round(state.gate * 100) + "%";
+
+        const base = {};
+        const comp = {};
+        for (let lane = 0; lane < 8; lane++) {
+          base[LANE_LABELS[lane]] = toHexMask(state.baseLanes[lane] ?? 0, state.baseSteps);
+          comp[LANE_LABELS[lane]] = toHexMask(state.compoundLanes[lane] ?? 0, state.compoundSteps);
+        }
+
+        document.getElementById("state-json").textContent = JSON.stringify(
+          {
+            baseSteps: state.baseSteps,
+            base,
+            compoundSteps: state.compoundSteps,
+            compound: comp,
+          },
+          null,
+          2,
+        );
+
+        updateRingSizes();
+      }
+
+      function saveLocal() {
+        localStorage.setItem("ppb_ui_state_v2", JSON.stringify(state));
+      }
+
+      function loadLocal() {
+        const raw = localStorage.getItem("ppb_ui_state_v2") ?? localStorage.getItem("ppb_ui_state_v1");
+        if (!raw) return false;
+
+        try {
+          const data = JSON.parse(raw);
+          if (!data || typeof data !== "object") return false;
+
+          state.mode = data.mode === "Sync" ? "Sync" : "Phase";
+          state.ratio = typeof data.ratio === "string" ? data.ratio : "4:3";
+          state.loopControl = typeof data.loopControl === "string" ? data.loopControl : "independent";
+          state.crossfaderX = clampFloat(parseFloat(data.crossfaderX), 0, 1);
+          state.density = clampFloat(parseFloat(data.density), 0, 1);
+          state.outputNote = clampInt(parseInt(data.outputNote, 10), 0, 127);
+          state.outputVelocity = clampInt(parseInt(data.outputVelocity, 10), 1, 127);
+          state.gate = clampFloat(parseFloat(data.gate), 0.05, 1);
+          state.seed = clampInt(parseInt(data.seed, 10), 0, 2147483647);
+
+          state.baseSteps = normalizeSteps(data.baseSteps, 16);
+          state.compoundSteps = normalizeSteps(data.compoundSteps, 24);
+
+          const baseActive = maskForSteps(state.baseSteps);
+          const compActive = maskForSteps(state.compoundSteps);
+
+          const baseLanes = Array.isArray(data.baseLanes) ? data.baseLanes : null;
+          const compLanes = Array.isArray(data.compoundLanes) ? data.compoundLanes : null;
+
+          state.baseLanes = new Array(8).fill(0).map((_, i) => ((baseLanes?.[i] ?? 0) | 0) & baseActive);
+          state.compoundLanes = new Array(8).fill(0).map((_, i) => ((compLanes?.[i] ?? 0) | 0) & compActive);
+
+          // Back-compat: older v1 state stored a single 16-bit mask.
+          if (typeof data.baseMask === "number" && !baseLanes) state.baseLanes[0] = (data.baseMask | 0) & baseActive;
+          if (typeof data.compoundMask === "number" && !compLanes)
+            state.compoundLanes[0] = (data.compoundMask | 0) & compActive;
+
+          return true;
+        } catch {
+          return false;
+        }
+      }
+
+      // Tabs
+      document.getElementById("tab-btn-performance").addEventListener("click", () => setTab("performance"));
+      document.getElementById("tab-btn-edit").addEventListener("click", () => setTab("edit"));
+
+      // Mode toggle
+      function setMode(mode) {
+        state.mode = mode;
+        document.getElementById("mode-sync").classList.toggle("active", mode === "Sync");
+        document.getElementById("mode-phase").classList.toggle("active", mode === "Phase");
+      }
+      document.getElementById("mode-sync").addEventListener("click", () => {
+        setMode("Sync");
+        updateStateBadges();
+      });
+      document.getElementById("mode-phase").addEventListener("click", () => {
+        setMode("Phase");
+        updateStateBadges();
+      });
+
+      // Ratio
+      document.getElementById("ratio").addEventListener("change", (e) => {
+        state.ratio = e.target.value;
+        updateStateBadges();
+      });
+
+      // Loop control
+      document.getElementById("loop").addEventListener("change", (e) => {
+        state.loopControl = e.target.value;
+      });
+
+      // Crossfader + Density
+      document.getElementById("xfade").addEventListener("input", (e) => {
+        state.crossfaderX = clampFloat(parseFloat(e.target.value), 0, 1);
+        updateStateBadges();
+      });
+      document.getElementById("density").addEventListener("input", (e) => {
+        state.density = clampFloat(parseFloat(e.target.value), 0, 1);
+        updateStateBadges();
+      });
+
+      // Output
+      document.getElementById("note").addEventListener("input", (e) => {
+        state.outputNote = clampInt(parseInt(e.target.value, 10), 0, 127);
+        updateStateBadges();
+      });
+      document.getElementById("vel").addEventListener("input", (e) => {
+        state.outputVelocity = clampInt(parseInt(e.target.value, 10), 1, 127);
+        updateStateBadges();
+      });
+      document.getElementById("gate").addEventListener("input", (e) => {
+        state.gate = clampFloat(parseFloat(e.target.value), 0.05, 1);
+        updateStateBadges();
+      });
+
+      // Seed
+      document.getElementById("seed").addEventListener("input", (e) => {
+        state.seed = clampInt(parseInt(e.target.value, 10), 0, 2147483647);
+      });
+      document.getElementById("reseed").addEventListener("click", () => {
+        state.seed = Math.floor(Math.random() * 2147483647);
+        document.getElementById("seed").value = String(state.seed);
+      });
+
+      // Step count selectors
+      document.getElementById("base-steps").addEventListener("change", (e) => {
+        state.baseSteps = normalizeSteps(e.target.value, 16);
+        const active = maskForSteps(state.baseSteps);
+        state.baseLanes = state.baseLanes.map((m) => (m | 0) & active);
+        baseSequencer.rebuild();
+        updateStateBadges();
+      });
+      document.getElementById("compound-steps").addEventListener("change", (e) => {
+        state.compoundSteps = normalizeSteps(e.target.value, 24);
+        const active = maskForSteps(state.compoundSteps);
+        state.compoundLanes = state.compoundLanes.map((m) => (m | 0) & active);
+        compoundSequencer.rebuild();
+        updateStateBadges();
+      });
+
+      // Step sequencers
+      const baseSequencer = new DrumStepSequencer(document.getElementById("base-seq"), {
+        getStepCount: () => state.baseSteps,
+        getLaneMask: (lane) => state.baseLanes[lane] ?? 0,
+        setLaneMask: (lane, mask) => {
+          state.baseLanes[lane] = (mask | 0) & maskForSteps(state.baseSteps);
+          updateStateBadges();
+        },
+      });
+      const compoundSequencer = new DrumStepSequencer(document.getElementById("compound-seq"), {
+        getStepCount: () => state.compoundSteps,
+        getLaneMask: (lane) => state.compoundLanes[lane] ?? 0,
+        setLaneMask: (lane, mask) => {
+          state.compoundLanes[lane] = (mask | 0) & maskForSteps(state.compoundSteps);
+          updateStateBadges();
+        },
+      });
+
+      // Edit tab ops
+      document.getElementById("base-clear").addEventListener("click", () => {
+        state.baseLanes = new Array(8).fill(0);
+        baseSequencer.render();
+        updateStateBadges();
+      });
+      document.getElementById("compound-clear").addEventListener("click", () => {
+        state.compoundLanes = new Array(8).fill(0);
+        compoundSequencer.render();
+        updateStateBadges();
+      });
+
+      // Shift semantics: "← Shift" means step indices move left (step 2 -> step 1).
+      // With bit0=step1, this is a rotate-right in the bitmask.
+      document.getElementById("base-shift-left").addEventListener("click", () => {
+        state.baseLanes = state.baseLanes.map((m) => rotateRight(m, state.baseSteps));
+        baseSequencer.render();
+        updateStateBadges();
+      });
+      document.getElementById("base-shift-right").addEventListener("click", () => {
+        state.baseLanes = state.baseLanes.map((m) => rotateLeft(m, state.baseSteps));
+        baseSequencer.render();
+        updateStateBadges();
+      });
+      document.getElementById("compound-shift-left").addEventListener("click", () => {
+        state.compoundLanes = state.compoundLanes.map((m) => rotateRight(m, state.compoundSteps));
+        compoundSequencer.render();
+        updateStateBadges();
+      });
+      document.getElementById("compound-shift-right").addEventListener("click", () => {
+        state.compoundLanes = state.compoundLanes.map((m) => rotateLeft(m, state.compoundSteps));
+        compoundSequencer.render();
+        updateStateBadges();
+      });
+
+      document.getElementById("copy-base-to-compound").addEventListener("click", () => {
+        const active = maskForSteps(state.compoundSteps);
+        state.compoundLanes = state.baseLanes.map((m) => (m | 0) & active);
+        compoundSequencer.render();
+        updateStateBadges();
+      });
+      document.getElementById("copy-compound-to-base").addEventListener("click", () => {
+        const active = maskForSteps(state.baseSteps);
+        state.baseLanes = state.compoundLanes.map((m) => (m | 0) & active);
+        baseSequencer.render();
+        updateStateBadges();
+      });
+
+      // Local storage
+      document.getElementById("save-local").addEventListener("click", () => saveLocal());
+      document.getElementById("load-local").addEventListener("click", () => {
+        if (loadLocal()) {
+          setMode(state.mode === "Sync" ? "Sync" : "Phase");
+          document.getElementById("ratio").value = state.ratio;
+          document.getElementById("loop").value = state.loopControl ?? "independent";
+          document.getElementById("xfade").value = String(state.crossfaderX);
+          document.getElementById("density").value = String(state.density);
+          document.getElementById("note").value = String(state.outputNote);
+          document.getElementById("vel").value = String(state.outputVelocity);
+          document.getElementById("gate").value = String(state.gate);
+          document.getElementById("seed").value = String(state.seed);
+          document.getElementById("base-steps").value = String(state.baseSteps);
+          document.getElementById("compound-steps").value = String(state.compoundSteps);
+          baseSequencer.rebuild();
+          compoundSequencer.rebuild();
+          updateStateBadges();
+        }
+      });
+
+      document.getElementById("reset").addEventListener("click", () => {
+        state.mode = "Phase";
+        state.ratio = "4:3";
+        state.loopControl = "independent";
+        state.crossfaderX = 0.0;
+        state.density = 1.0;
+        state.outputNote = 36;
+        state.outputVelocity = 100;
+        state.gate = 0.5;
+        state.seed = 0;
+        state.baseSteps = 16;
+        state.compoundSteps = 24;
+        state.baseLanes = [0x1111, 0x1010, 0x5555, 0x1000, 0, 0, 0, 0];
+        state.compoundLanes = [0x0101, 0x0808, 0x5555, 0x0010, 0, 0, 0, 0];
+
+        setMode("Phase");
+        document.getElementById("ratio").value = "4:3";
+        document.getElementById("loop").value = "independent";
+        document.getElementById("xfade").value = "0";
+        document.getElementById("density").value = "1";
+        document.getElementById("note").value = "36";
+        document.getElementById("vel").value = "100";
+        document.getElementById("gate").value = "0.5";
+        document.getElementById("seed").value = "0";
+        document.getElementById("base-steps").value = "16";
+        document.getElementById("compound-steps").value = "24";
+
+        baseSequencer.rebuild();
+        compoundSequencer.rebuild();
+        updateStateBadges();
+      });
+
+      // Init
+      setMode(state.mode);
+      document.getElementById("ratio").value = state.ratio;
+      document.getElementById("loop").value = state.loopControl;
+      document.getElementById("base-steps").value = String(state.baseSteps);
+      document.getElementById("compound-steps").value = String(state.compoundSteps);
+      updateStateBadges();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,83 @@
+/* FIL Design System Tokens — authoritative source of truth */
+:root {
+  /* === Colors === */
+  --canvas-bg: #050606;
+  --canvas-bg-alt: #0b0d0d;
+  --panel-bg: rgba(10, 12, 12, 0.88);
+  --panel-raised: rgba(15, 18, 18, 0.94);
+  --panel-control-bg: rgba(255, 255, 255, 0.045);
+  --panel-control-bg-hover: rgba(255, 255, 255, 0.085);
+  --panel-2: rgba(255, 255, 255, 0.03);
+  --panel-2-hover: rgba(255, 255, 255, 0.075);
+  --panel-text: #f7f8f7;
+  --panel-border: rgba(255, 255, 255, 0.12);
+  --panel-border-strong: rgba(255, 255, 255, 0.24);
+
+  --grid-line: rgba(255, 255, 255, 0.08);
+  --text-muted: rgba(247, 248, 247, 0.66);
+  --text-faint: rgba(247, 248, 247, 0.34);
+  --text-secondary: #9ea7a2;
+  --text-secondary-hover: #cfd7d2;
+
+  --accent: #79dfb1;
+  --accent-hot: #ff8b6e;
+  --accent-cool: #97d9ff;
+  --warn: #ff756b;
+
+  /* === Spacing (4px unit scale) === */
+  --sp-0: 0px;
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+  --sp-12: 48px;
+  --sp-16: 64px;
+
+  /* === Typography === */
+  --fw-thin: 100;
+  --fw-extra-light: 200;
+  --fw-light: 300;
+  --fw-normal: 400;
+  --fw-bold: 500;
+
+  --fs-hero: 8vw;
+  --fs-h2: 2rem;
+  --fs-h3: 1.2rem;
+  --fs-body: 1rem;
+  --fs-small: 0.875rem;
+  --fs-xs: 0.75rem;
+  --fs-control: 13px;
+  --fs-micro: 11px;
+
+  --ls-tight: -0.02em;
+  --ls-normal: 0em;
+  --ls-wide: 0.05em;
+  --ls-ultra: 0.12em;
+
+  /* === Layout === */
+  --max-width: 1380px;
+  --radius-none: 0;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-full: 9999px;
+
+  --shadow-glow: 0 0 40px rgba(121, 223, 177, 0.12);
+  --shadow-panel: 0 24px 60px rgba(0, 0, 0, 0.38);
+  --shadow-edge: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+
+  /* === Font stacks === */
+  --font-sans: "Avenir Next", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-display: "Avenir Next Condensed", "Avenir Next", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono: Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+
+  /* === Transitions === */
+  --ease-default: cubic-bezier(0.4, 0, 0.2, 1);
+  --duration-fast: 0.15s;
+  --duration-normal: 0.2s;
+  --duration-slow: 0.3s;
+  --duration-cinematic: 1.0s;
+}

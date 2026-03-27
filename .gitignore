@@ -1,0 +1,27 @@
+.DS_Store
+.idea/
+.vscode/
+
+# CMake
+/build/
+/build-local/
+/build2/
+/cmake-build-*/
+
+# JUCE / plugin builds (common)
+*.sln
+*.vcxproj*
+*.xcodeproj
+*.xcworkspace
+*.aps
+*.ipch
+
+# Plugin artifacts
+*.component
+*.vst3
+*.app
+*.dmg
+
+# WebUI workspace
+/webpage/polyphase-blender/node_modules/
+/webpage/polyphase-blender/tsconfig.tsbuildinfo
